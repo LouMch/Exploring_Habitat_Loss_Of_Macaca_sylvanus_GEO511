@@ -50,7 +50,7 @@ This study aims to map the spatial intersection of 2026 wildfire damage with kno
 
 1.  The area of interest was first defined as a region of approximately 14,779.77km^2^, surrounding the forested coastline of northeast Algeria. The AOI contains about 839.98km^2^ of protected land; It encompasses nearly the entirety of Algerian macaque habitat, however excludes a singular small patch located in Blida (a few miles southwest of Algiers, falling outside the region of highest fire concentration).
 
-2.  Relevant data sets pertaining to land cover class, burned area, species range, known protected land, and occurrence (?) were cleaned and cropped to a bounding box within the study area.
+2.  Relevant data sets pertaining to land cover class, burned area, species range, known protected land, and occurrence data was cleaned and cropped to a bounding box within the study area.
 
 3.  Suitable habitat range was defined as areas where tree-cover intersects with known habitat range polygons. This represented a total area of about 648km^2^ within the study region.
 
@@ -58,7 +58,7 @@ This study aims to map the spatial intersection of 2026 wildfire damage with kno
 
 5.  Intersect with burned and area was calculated for protected areas.
 
-6.  known species occurrence points (?)
+6.  known species occurrence points were
 
 ```{r}
 #| echo: false
@@ -339,7 +339,7 @@ percent_of_all_protected_burned <- (as.numeric(burned_protected_area_all$burned_
 
 ## 
 
-## 4. Final validation with species occurrence points
+## 4. Adding species occurrence points
 
 ```{r}
 
