@@ -311,14 +311,14 @@ percent_hab_protected
 # 3.5 find percent of TOTAL macaque habitat that is both burned and protected 
 #Out of all macaque forest, how much was burned in protected land? 
 percent_total_hab_burned_protected <- (as.numeric(burned_protected_area$burned_protected_area))/ as.numeric(sum(hab_area))*100
-#percent_total_hab_burned_protected -- 3.5.1 protected land accounts for about 4.0% of total habitat loss- the majority of habitat loss occured within protected forest! 
+#percent_total_hab_burned_protected -- 3.5.1 protected land accounts for about 4.0% of total burned habitat. 
 
 # 3.6 find percent of PROTECTED macaque habitat that was burned 
 #Within protected areas, how much habitat was burned? 
 percent_burned_protected <- as.numeric(burned_protected_area$burned_protected_area/protected_hab_area$protected_hab_area)*100
-#percent_burned_protected  3.6.1  percent_burned_protected --> Out of protected habitat, 11.06% was burned! 
+#percent_burned_protected  3.6.1  percent_burned_protected --> Out of protected habitat, 11.06% intersects burned land! 
 
-# 3.7 11.06% is pretty bad,  Lets find out the percent of protected areas in total that were burned: 
+# 3.7 11.06% is pretty bad,  Lets find out the percent of protected areas in total that intersect burned area: 
 burned_protected_all <- st_intersection(protected_union, burned_hab_union)
 burned_protected_area_all <- burned_protected_all |> 
   st_as_sf() |>
