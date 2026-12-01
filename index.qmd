@@ -123,8 +123,8 @@ boundbox_poly <- st_as_sfc(st_bbox(boundbox_coords, crs = 4326))
 
 #1 Download ESA landcover to desired extent
 lancov_extent <- get_esa_wc(bbox = boundbox_poly, year = 2021, datatype = "landcover", mask = TRUE, quiet = TRUE )
-#plot(lancov_extent) to view 
-# 1.2 isolate tree cover data: numeric code "10"
+#plot(lancov_extent) #Ensure that lancov_extent was created. This will create a blank rectangle. 
+# 1.2 isolate tree cover data: numeric code "10" 
 tree_cover <- ifel(lancov_extent == 10, lancov_extent, NA) # 1.3 treats all other data as NA 
 levels(tree_cover) <- data.frame(id = 10, cover = "Tree Cover") # 1.4 renames legend to "tree_cover" 
 plot(tree_cover, main = "Tree Cover In Northeast Algeria", col = "forestgreen")
@@ -141,12 +141,12 @@ Occurence records for *M.sylvanus* were collected from the [Global Biodiversity 
 #| results: false
 #2. Download species point data at desired extent 
 bounding_box <- st_as_text(boundbox_poly) # 2.1 translates polygon to text  
-occ_data <- occ_search(scientificName = "Macaca sylvanus", hasCoordinate = TRUE, geometry = bounding_box ) # 2.2 pulls occurence data with coord info within bounding box 
-occ_df <- occ_data$data # 2.3 extracts cleaned observation records 
+occ_data <- occ_search(scientificName = "Macaca sylvanus", hasCoordinate = TRUE, geometry = bounding_box, year = 2024, 2026 ) # 2.2 pulls occurence data with coord info within bounding box and sets it to recent years. 
+occ_df <- occ_data$data # 2.3 extract cleaned observation records 
 occ_sf <- st_as_sf(occ_df, 
                    coords = c("decimalLongitude", "decimalLatitude"), 
                    crs = 4326, 
-                   remove = FALSE) # 2.4 converts occurence data to sf object 
+                   remove = FALSE) # 2.4 convert occurence data to an sf object 
 
 # == 2.5 run a test plot to see if points fall in desired study area == # 
 plot(tree_cover, main = "Tree Cover & Macaca sylvanus Occurrences", col = "forestgreen")
@@ -168,7 +168,7 @@ macaque_range <- st_transform(IUCN_range, crs = 4326) |> st_crop(boundbox_poly) 
 
 # == 3.3 run a test plot to ensure study area covers range == # 
 plot(tree_cover, main = "Tree Cover & IUCN Macaque Range", col = "forestgreen")
-plot(st_geometry(macaque_range), border = "red", lwd = 1.0, add = TRUE) #note to self : make some adjustments to bounding_box 
+plot(st_geometry(macaque_range), border = "red", lwd = 1.0, add = TRUE)  
 ```
 
 ## 4. Burned Area Data
@@ -245,11 +245,13 @@ habitat_sf <- macaque_habitat_raster |>
   as.polygons() |> 
   st_as_sf()
 hab_area <- st_transform(habitat_sf, crs = 32631) |> st_area()
-#Macaque Habitat covers an area of 648879725 square meters/ 648~ km^2 
+#Macaque Habitat covers an area of 648879725 square meters or 648~ km^2 
 
 ```
 
 ## 2. Calculating total habitat burned
+
+This step evaluates the relationship between burned area and macaque habitat. Total habitat burned was calculated as the area of the intersect between previously defined suitable macaque habitat and burned area.
 
 ```{r}
 #| warning: false
@@ -259,11 +261,11 @@ hab_area <- st_transform(habitat_sf, crs = 32631) |> st_area()
 burned_sf <- st_make_valid(burned_sf) |> st_transform(crs = 32631)
 habitat_sf <- st_make_valid(habitat_sf) |> st_transform(crs = 32631)
 #2. Calculate the overlap of burned area and macaque habitat 
-burned_hab_union <- st_union(burned_sf) # 1.1 union ensures burned area is one combined total 
+burned_hab_union <- st_union(burned_sf) # 2.1 running union ensures burned area is one combined total 
 burned_hab_union <- st_make_valid(burned_hab_union)
 # 2.2 intersect burned area with habitat 
 burned_hab <- st_intersection(burned_hab_union, habitat_sf)
-# 2.2.1 - check by running plot(burned_hab)
+# 2.2.1 - this can be checked by running plot(burned_hab)
 # 2.3 calculate total area burned 
 burned_area <- burned_hab |> 
   st_as_sf() |>  # 1.3.1 convert burned_hab back into an sf before passing to st_area 
@@ -272,11 +274,13 @@ burned_area <- burned_hab |>
 # 2.4 find percent habitat burned 
 percent_burned <- (as.numeric(burned_area$burned_area)/as.numeric(hab_area))*100 
 
-# percent_burned --  6.23% of habitat in the northeast was burned in ONE SUMMER! That's not good! 
-
 ```
 
 ## 3. Calculating protected areas burned
+
+This step explores the relationship between protected areas, macaque habitat, and burned zones. Protected areas were first intersected with known macaque habitat to determine percentage of protected macaque habitat within the study area.
+
+Three calculations were then conducted for burned protected area: Total burned protected area overall, percentage of protected macaque habitat burned , and percentage out of overall macaque habitat loss that occurred within reserves.
 
 ```{r}
 #| warning: false
@@ -286,7 +290,7 @@ percent_burned <- (as.numeric(burned_area$burned_area)/as.numeric(hab_area))*100
 # 3.1 follow same steps as when calculating total habitat burned 
 protected_areas <- st_make_valid(protected_areas) |> st_transform(32631)
 protected_union <- st_union(protected_areas) 
-protected_union <- st_make_valid(protected_union) # 3.1.2 combine protected area + make valid so r does not run into processing issues later on 
+protected_union <- st_make_valid(protected_union) # 3.1.2 combine protected area and run st_make_valid so that r does not run into processing issues later on 
 protected_hab <- st_intersection(protected_union, habitat_sf)
 # 3.2 check that everything plots correctly 
 #plot(st_geometry(protected_hab))
@@ -302,7 +306,7 @@ protected_hab_area <- protected_hab |>
   mutate(protected_hab_area = st_area(x)) # 3.4.1 find area covered by protected habitat 
 percent_hab_protected <- (as.numeric(protected_hab_area$protected_hab_area))/ as.numeric(hab_area)*100 
 percent_hab_protected
-# 3.4.3 percent_hab_protected -- 36.21% of habitat falls in protected areas 
+# 3.4.3 percent_hab_protected -- about 36.21% of habitat falls in protected areas 
 
 # 3.5 find percent of TOTAL macaque habitat that is both burned and protected 
 #Out of all macaque forest, how much was burned in protected land? 
@@ -337,7 +341,9 @@ percent_of_all_protected_burned <- (as.numeric(burned_protected_area_all$burned_
 
 ## 4. Final validation with species occurrence points
 
-Notes: did not specify year when pulling occurrence data from GBIF, I'm going to try filtering to recent years first- if it does not return enough points for validation it may be better to cut species points out of the study rather then use outdated occurrences, but I have not decided yet.
+```{r}
+
+```
 
 # Results
 
@@ -453,17 +459,13 @@ result_summary |> knitr::kable(
 
 ```
 
-Summary/description of results:
-
 # Conclusions
 
-Concluding remarks '
+Concluding remarks/ summary of results
 
 # Limitations
 
 Difference between resolution in burned area data set and ESAworldcover data set – still looking into how to quantify the amount of distortion this might be causing the final results
-
-Might have to switch CRS for calculations so it's not using degrees
 
 # References
 
