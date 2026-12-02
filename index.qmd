@@ -2,6 +2,10 @@
 title: "Wildfire Exposure Assessment For Algerian Barbary Macaques (*Macaca sylvanus*)"
 format: 
   html:
+    toc: true
+    toc-title: Contents 
+    toc-expand: TRUE
+    toc-location: right
     theme: solar
     code-fold: true
     code-summary: "Show Code"
@@ -144,7 +148,7 @@ ggplot() + geom_spatraster(data = tree_cover) +
 
 ## 2. Species Occurrence Points
 
-Occurence records for *M.sylvanus* were collected from the [Global Biodiversity Information Facility](https://www.gbif.org/taxon/3WWP8) (Gbif) and filtered to year-year.
+Occurence records for *M.sylvanus* were collected from the [Global Biodiversity Information Facility](https://www.gbif.org/taxon/3WWP8) (Gbif) and filtered to 2024-2026.
 
 ```{r}
 #| label: download_occ_pt
@@ -174,8 +178,7 @@ ggplot() + geom_spatraster(data = tree_cover) +
   scale_color_manual( name = "Occurrence Points ", 
                       values = c("Macaca sylvanus" = "orange"))+ 
  labs( title = "M.Sylvanus Ocurrences in Northeast Algeria ", 
-       subitle = "2024 - 2026",
-       ) +
+       subitle = "GBIF Records: 2024 - 2026") +
   theme_minimal()
 ```
 
@@ -404,8 +407,6 @@ percent_of_all_protected_burned <- (as.numeric(burned_protected_area_all$burned_
 
 
 ```
-
-## 
 
 ## 4. Adding species occurrence points
 
@@ -710,9 +711,19 @@ Observation counts are likely disproportionately skewed towards where human and 
 
 # Limitations
 
-Difference between resolution in burned area data set and ESAworldcover data set
+Results of this study can not serve as a direct representation of reality, in particular due to three major limitations:
+
+1.  The VIIRS/NPP Burned Area Monthly L4 Global dataset provides burned area data at a 500 meter resolution, while ESA WorldCover products are at a 10 meter resolution. Projecting the affects of burned area on finer resolution land cover products risks over generalizing effects of fire on the study area.
+
+2.  The burned area data set does not provide burn intensity, as such, Intersect with burned area serves as only a surface level representation of potential overlap between macaque habitat and wildfire impacts
+
+3.  Occurrence data was heavily skewed due to citizen science reporting. Macaque range has yet to be properly sampled in the study region, IUCN red list range polygons are built on an outdated understanding of the species.
 
 # Conclusion
+
+Though it is difficult to assess with absolute certainty the exact scale of impact the 2026 wildfire season had on Barbary Macaque habitat in Northeast Algeria, the results obtained through this study reveal wildfire overlap with protected land, densely vegetated landscapes, and macaque range.
+
+For a species with a significantly small, and fragmented population, this amount of potential habitat disturbance should be of concern. Results in this study can serve as a baseline towards more in depth research, in particular towards prompting future re-assessments of Algerian macaque range, in order to better understand the magnitude of effects habitat disturbance have on the remaining populations.
 
 **Papers**
 
