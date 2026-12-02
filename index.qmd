@@ -628,11 +628,11 @@ text - -
 #| echo: false
 #| warning: false
 #| message: false
-#| fig-cap: "Barbary Macaques pictured in the Chiffa Gorge in Blida, Algeria. Photo: Louiza Mohamed-Cherif"
+#| fig-cap: "Barbary Macaque in close interaction with people. Photo: Louiza Mohamed-Cherif"
 #| fig-align: center
 
 
-knitr::include_graphics("data/monkey.png")
+knitr::include_graphics("images/iMonkey2.png.webp")
 ```
 
 # Concluding remarks 
