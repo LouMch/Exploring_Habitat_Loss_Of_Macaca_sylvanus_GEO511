@@ -517,6 +517,8 @@ map_map
 ### 2. Bar plots 
 
 ```{r}
+#| warning: false
+#| message: false
 library(tidyverse)
 library(patchwork)
 
@@ -546,7 +548,7 @@ area_long <- result_summary2 |>
   )
 
 # 2. Bar plot of total vs. burned area
-plot_km <- ggplot(area_long, aes(x = Category, y = area_km2, fill = type)) +
+ggplot(area_long, aes(x = Category, y = area_km2, fill = type)) +
   geom_col(position = "dodge") + theme_minimal() + 
   labs( title = "Total vs. Burned Area",
     x = NULL,
@@ -554,13 +556,14 @@ plot_km <- ggplot(area_long, aes(x = Category, y = area_km2, fill = type)) +
    theme(axis.text.x = element_text(angle = 25, hjust = 1))
 
 
-  plot_km
 
 ```
 
 ```{r}
+#| warning: false
+#| message: false
 # 3. Bar plot of percent burned
-plot_percent <- ggplot(result_summary2, aes(x = Category, y = Percent_Burned_land)) +
+ggplot(result_summary2, aes(x = Category, y = Percent_Burned_land)) +
   geom_col(fill = "darkred") +
   labs(
     x = "Habitat Type",
@@ -569,7 +572,7 @@ plot_percent <- ggplot(result_summary2, aes(x = Category, y = Percent_Burned_lan
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 25, hjust = 1))
 
-plot_percent 
+
   
 ```
 
