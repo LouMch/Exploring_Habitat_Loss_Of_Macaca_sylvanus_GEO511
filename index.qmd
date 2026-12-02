@@ -50,15 +50,15 @@ This study aims to map the spatial intersection of 2026 wildfire damage with kno
 
 1.  The area of interest was first defined as a region of approximately 14,779.77km^2^, surrounding the forested coastline of northeast Algeria. The AOI contains about 839.98km^2^ of protected land; It encompasses nearly the entirety of Algerian macaque habitat, however excludes a singular small patch located in Blida (a few miles southwest of Algiers, falling outside the region of highest fire concentration).
 
-2.  Relevant data sets pertaining to land cover class, burned area, species range, known protected land, and occurrence data was cleaned and cropped to a bounding box within the study area.
+2.  Relevant data sets pertaining to land cover class, burned area, species range, known protected land, and occurrence data was cleaned and cropped to a bounding box within the AOI.
 
-3.  Suitable habitat range was defined as areas where tree-cover intersects with known habitat range polygons. This represented a total area of about 648km^2^ within the study region.
+3.  Suitable habitat range was defined as areas where tree-cover intersects with known habitat range polygons. This represented a total area of about 648km^2^ within the AOI.
 
 4.  The overlapping area between defined suitable habitat and burned area polygons was calculated using st_intersection(), the total square km of habitat exposed to fire was then calculated using st_area().
 
 5.  Intersect with burned and area was calculated for protected areas.
 
-6.  known species occurrence points were
+6.  Known species occurrence points were used to validate selected macaque habitat, and evaluated against burned area.
 
 ```{r}
 #| echo: false
@@ -127,7 +127,18 @@ lancov_extent <- get_esa_wc(bbox = boundbox_poly, year = 2021, datatype = "landc
 # 1.2 isolate tree cover data: numeric code "10" 
 tree_cover <- ifel(lancov_extent == 10, lancov_extent, NA) # 1.3 treats all other data as NA 
 levels(tree_cover) <- data.frame(id = 10, cover = "Tree Cover") # 1.4 renames legend to "tree_cover" 
-plot(tree_cover, main = "Tree Cover In Northeast Algeria", col = "forestgreen")
+#2. Plotting a visual using ggplot 
+ggplot() + geom_spatraster(data = tree_cover) + 
+  scale_fill_manual( 
+    name = "Land Cover", 
+    values = c("Tree Cover" = "forestgreen"),
+               na.value = "transparent", 
+               na.translate = FALSE ) + 
+  theme_minimal() + 
+  labs( title = "Tree Cover in Northeast Algeria") 
+
+
+
 ```
 
 ## 2. Species Occurrence Points
@@ -149,8 +160,22 @@ occ_sf <- st_as_sf(occ_df,
                    remove = FALSE) # 2.4 convert occurence data to an sf object 
 
 # == 2.5 run a test plot to see if points fall in desired study area == # 
-plot(tree_cover, main = "Tree Cover & Macaca sylvanus Occurrences", col = "forestgreen")
-plot(st_geometry(occ_sf), col = "orange", pch = 16, cex = 0.5, add = TRUE)
+ggplot() + geom_spatraster(data = tree_cover) + 
+  scale_fill_manual( 
+    values = c("Tree Cover" = "forestgreen"),
+    name = "Land Cover", 
+               na.value = "transparent", 
+               na.translate = FALSE ) + 
+  geom_sf(data = occ_sf, 
+         aes(color = "Macaca sylvanus"), 
+         size = 0.5, 
+         alpha = 0.85) + 
+  scale_color_manual( name = "Occurrence Points ", 
+                      values = c("Macaca sylvanus" = "orange"))+ 
+ labs( title = "M.Sylvanus Ocurrences in Northeast Algeria ", 
+       subitle = "2024 - 2026",
+       ) +
+  theme_minimal()
 ```
 
 ## 3. Species Range Map
@@ -167,8 +192,20 @@ IUCN_range <- st_read("data/MacacaSylHab_range/T12561A50043570.gpkg") # 3.1 read
 macaque_range <- st_transform(IUCN_range, crs = 4326) |> st_crop(boundbox_poly) # 3.2 crop to study area 
 
 # == 3.3 run a test plot to ensure study area covers range == # 
-plot(tree_cover, main = "Tree Cover & IUCN Macaque Range", col = "forestgreen")
-plot(st_geometry(macaque_range), border = "red", lwd = 1.0, add = TRUE)  
+ggplot() + geom_spatraster(data = tree_cover) + 
+  scale_fill_manual( 
+    name = "Land Cover", 
+    values = c("Tree Cover" = "forestgreen"),
+               na.value = "transparent", 
+               na.translate = FALSE ) + 
+  geom_sf (data = macaque_range, 
+              aes(color = "Macaque Range" ), 
+           fill = NA, 
+           linewidth = .4) + 
+  scale_color_manual (values = c("Macaque Range" = "red")) + 
+  labs( title = "IUCN Defined M.Sylvanus Range ") + 
+  theme_minimal()
+
 ```
 
 ## 4. Burned Area Data
@@ -201,9 +238,20 @@ burned_sf <- as.polygons(burn_class, dissolve = TRUE) |>
   st_intersection(boundbox_poly)
 
 ##== 4.6 run a test plot == ## 
+ggplot() + geom_spatraster(data = tree_cover) + 
+  scale_fill_manual( 
+    name = "Land Cover", 
+    values = c("Tree Cover" = "forestgreen"),
+               na.value = "transparent", 
+               na.translate = FALSE ) + 
+  geom_sf (data = burned_sf, 
+              aes(color = "Burned Area" ), 
+           ) + 
+  scale_color_manual (values = c("Burned Area" = "red")) + 
+  labs( title = "Burned Areas in Northeast Algeria",
+        subtitle = "1 June 2026 to 31 October 2026 ") + 
+  theme_minimal()
 
-plot(tree_cover, col= "forestgreen", main = "Burned Areas in Northeast Algeria: Summer of 2026 ")
-plot(st_geometry(burned_sf), pch = 4, col = "red", cex = 0.6, add = TRUE)
 ```
 
 ## 5. Protected Areas
@@ -222,8 +270,21 @@ protected_areas_sf <- st_read(gdb_file, layer = "WDPA_WDOECM_poly_Nov2026_DZA") 
 protected_areas <- st_intersection(protected_areas_sf, boundbox_poly) # 5.2 crop to bounding box 
 
 ## == 5.3 run a test plot == ##
-plot(tree_cover[[1]], main = "Protected Areas", col = "forestgreen")
-plot(st_geometry(protected_areas), col = "gold", add = TRUE )
+ggplot() + geom_spatraster(data = tree_cover) + 
+  scale_fill_manual( 
+    name = "Land Cover", 
+    values = c("Tree Cover" = "forestgreen"),
+               na.value = "transparent", 
+               na.translate = FALSE ) + 
+  geom_sf (data = protected_areas, 
+              aes(color = "Protected Areas" ), 
+           fill = "gold"
+          
+           ) + 
+  scale_color_manual (values = c("Protected Areas" = "black")) + 
+  labs( title = "Protected Areas in Northeast Algeria"
+        ) + 
+  theme_minimal()
 
 ```
 
@@ -246,6 +307,13 @@ habitat_sf <- macaque_habitat_raster |>
   st_as_sf()
 hab_area <- st_transform(habitat_sf, crs = 32631) |> st_area()
 #Macaque Habitat covers an area of 648879725 square meters or 648~ km^2 
+
+#Plot suitable habitat 
+ggplot() +
+  geom_sf(data = habitat_sf, fill = "forestgreen", color = NA) +
+  theme_minimal() +
+  labs(title = "Suitable Macaque Habitat")
+
 
 ```
 
@@ -306,7 +374,7 @@ protected_hab_area <- protected_hab |>
   mutate(protected_hab_area = st_area(x)) # 3.4.1 find area covered by protected habitat 
 percent_hab_protected <- (as.numeric(protected_hab_area$protected_hab_area))/ as.numeric(hab_area)*100 
 percent_hab_protected
-# 3.4.3 percent_hab_protected -- about 36.21% of habitat falls in protected areas 
+# 3.4.2 percent_hab_protected -- about 36.21% of habitat falls in protected areas 
 
 # 3.5 find percent of TOTAL macaque habitat that is both burned and protected 
 #Out of all macaque forest, how much was burned in protected land? 
@@ -341,13 +409,45 @@ percent_of_all_protected_burned <- (as.numeric(burned_protected_area_all$burned_
 
 ## 4. Adding species occurrence points
 
-```{r}
+This step intersects Gbif occurrence data with habitat polygons in order to determine how many points occur within the defined macaque range.
 
+```{r}
+#| warning: false
+#| message: false
+#| results: false 
+#1. Project occurrences to studys CRS (meters)
+occ_project <- occ_sf |> 
+  st_make_valid() |> 
+  st_transform(crs = 32631) 
+
+
+#2. Check which points intersect with habitat polygons 
+#names(habitat_sf) habitat_sf contains two columns; geometry, and cover. Cover contains attribute data and will be used to preform the join 
+points_within <- st_join(occ_project, habitat_sf, join = st_within) |> 
+  mutate(inside = !is.na(cover) )  
+
+#3. Calculate the omission rate: occurance points outside of suitable habitat/total occurance points 
+total_points <- nrow(occ_project) #Find total_points - there are 132 occurence points total 
+inside_points <- sum(points_within$inside)# Find total points within habitat --> 32 points fall inside suitable habitat 
+
+#with point counts this small, it is easy to do the math by hand, though R can also do it for us: 
+inside_points_per <- (inside_points/total_points)*100 #24.24% 
+outside_points <- 100 #132(total) - 30(inside)
+omission_rate <- (outside_points/total_points)*100 #75.75% 
+
+#About 24% of points fall within the studies defined macaque habitat 
+
+#4.Test exposure to burned areas directly on known occurence points 
+#percentage intersected with burned area: Total 
+occ_burned <- st_intersects(occ_project, burned_hab_union)
+burned_point_count <- sum(lengths(occ_burned) > 0 )
+burned_points_per <- (burned_point_count / nrow(occ_project)) * 100
+#burned_points_per -- The good news: only 3 occurence points intersected with burned polygons, this is about 2.27% of total burned points! The bad news is...well, see in discussion... 
 ```
 
 # Results
 
-### 1. Map of Affected Macaque Habitat (first draft map)
+### 1. Maps and Tables 
 
 ```{r}
 #| warning: false
@@ -414,7 +514,66 @@ map_map
 
 ```
 
-### 2. Table
+### 2. Bar plots 
+
+```{r}
+library(tidyverse)
+library(patchwork)
+
+#1. Adjusting label names from result_summary for bar plot
+result_summary2 <- data.frame( Category = c(
+    "Total Habitat",
+    "Habitat within Protected Areas",
+    "Habitat Outside Protected Areas" ), # 1.2.3 define row lables 
+    
+    Total_Area_km2= c(total_hab_km, 
+                      protected_hab_km2, 
+                      unprotected_hab_km2), 
+    Burned_Area_Km2 = c(burned_hab_km, 
+                        burned_protected_area_km2, 
+                        burned_unprotected_km2), 
+    Percent_Burned_land = c(percent_burned, 
+                            percent_burned_protected, 
+                            percent_burned_unprotected)) 
+
+#2. 
+# 1. Reshape area columns to plot both graphs 
+area_long <- result_summary2 |>
+  pivot_longer(
+    cols = c(Total_Area_km2, Burned_Area_Km2),
+    names_to = "type",
+    values_to = "area_km2"
+  )
+
+# 2. Bar plot of total vs. burned area
+plot_km <- ggplot(area_long, aes(x = Category, y = area_km2, fill = type)) +
+  geom_col(position = "dodge") + theme_minimal() + 
+  labs( title = "Total vs. Burned Area",
+    x = NULL,
+    y = "Area (km2)") + 
+   theme(axis.text.x = element_text(angle = 25, hjust = 1))
+
+
+  plot_km
+
+```
+
+```{r}
+# 3. Bar plot of percent burned
+plot_percent <- ggplot(result_summary2, aes(x = Category, y = Percent_Burned_land)) +
+  geom_col(fill = "darkred") +
+  labs(
+    x = "Habitat Type",
+    y = "Burned Area (%)",
+    title = "Percent Burned Area Within Macaque Habitat") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+
+plot_percent 
+  
+```
+
+### 3. Table
 
 ```{r}
 #| warning: false
@@ -459,7 +618,24 @@ result_summary |> knitr::kable(
 
 ```
 
-# Conclusions
+### 4. Table 2 
+
+# Discussion 
+
+text - -
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| fig-cap: "Barbary Macaques pictured in the Chiffa Gorge in Blida, Algeria. Photo: Louiza Mohamed-Cherif"
+#| fig-align: center
+
+
+knitr::include_graphics("data/monkey.png")
+```
+
+# Concluding remarks 
 
 Concluding remarks/ summary of results
 
@@ -480,3 +656,4 @@ van Lavieren, E., & Wich, S. A. (2009). Decline of the endangered Barbary Macaqu
 1.  [Loading MODIS data in R](https://tech.popdata.org/dhs-research-hub/posts/2024-08-01-ndvi-data/)
 2.  [Using patterns when plotting in ggplot2](https://albert-rapp.de/posts/ggplot2-tips/25_maps_patterns/25_maps_patterns)
 3.  [Creating a table from data frame](https://www.geeksforgeeks.org/r-language/create-table-from-dataframe-in-r/)
+4.  [Point in Polygon with SF](https://mattherman.info/blog/point-in-poly/)
