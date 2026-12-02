@@ -109,7 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -147,7 +147,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data:</a>
+  <ul class="collapse">
+  <li><a href="#esa-world-cover-for-tree-cover-data" id="toc-esa-world-cover-for-tree-cover-data" class="nav-link" data-scroll-target="#esa-world-cover-for-tree-cover-data">1. ESA World Cover For Tree Cover Data</a></li>
+  <li><a href="#species-occurrence-points" id="toc-species-occurrence-points" class="nav-link" data-scroll-target="#species-occurrence-points">2. Species Occurrence Points</a></li>
+  <li><a href="#species-range-map" id="toc-species-range-map" class="nav-link" data-scroll-target="#species-range-map">3. Species Range Map</a></li>
+  <li><a href="#burned-area-data" id="toc-burned-area-data" class="nav-link" data-scroll-target="#burned-area-data">4. Burned Area Data</a></li>
+  <li><a href="#protected-areas" id="toc-protected-areas" class="nav-link" data-scroll-target="#protected-areas">5. Protected Areas</a></li>
+  </ul></li>
+  <li><a href="#data-processing-analysis" id="toc-data-processing-analysis" class="nav-link" data-scroll-target="#data-processing-analysis">Data Processing &amp; Analysis</a>
+  <ul class="collapse">
+  <li><a href="#creating-a-suitable-habitat-raster" id="toc-creating-a-suitable-habitat-raster" class="nav-link" data-scroll-target="#creating-a-suitable-habitat-raster">1. Creating a suitable habitat raster</a></li>
+  <li><a href="#calculating-total-habitat-burned" id="toc-calculating-total-habitat-burned" class="nav-link" data-scroll-target="#calculating-total-habitat-burned">2. Calculating total habitat burned</a></li>
+  <li><a href="#calculating-protected-areas-burned" id="toc-calculating-protected-areas-burned" class="nav-link" data-scroll-target="#calculating-protected-areas-burned">3. Calculating protected areas burned</a></li>
+  <li><a href="#adding-species-occurrence-points" id="toc-adding-species-occurrence-points" class="nav-link" data-scroll-target="#adding-species-occurrence-points">4. Adding species occurrence points</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#maps-and-tables" id="toc-maps-and-tables" class="nav-link" data-scroll-target="#maps-and-tables">1. Maps and Tables</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -256,7 +287,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="species-occurrence-points" class="level2">
 <h2 class="anchored" data-anchor-id="species-occurrence-points">2. Species Occurrence Points</h2>
-<p>Occurence records for <em>M.sylvanus</em> were collected from the <a href="https://www.gbif.org/taxon/3WWP8">Global Biodiversity Information Facility</a> (Gbif) and filtered to year-year.</p>
+<p>Occurence records for <em>M.sylvanus</em> were collected from the <a href="https://www.gbif.org/taxon/3WWP8">Global Biodiversity Information Facility</a> (Gbif) and filtered to 2024-2026.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show Code</summary>
@@ -283,9 +314,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>( <span class="at">name =</span> <span class="st">"Occurrence Points "</span>, </span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>                      <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Macaca sylvanus"</span> <span class="ot">=</span> <span class="st">"orange"</span>))<span class="sc">+</span> </span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a> <span class="fu">labs</span>( <span class="at">title =</span> <span class="st">"M.Sylvanus Ocurrences in Northeast Algeria "</span>, </span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">subitle =</span> <span class="st">"2024 - 2026"</span>,</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>       ) <span class="sc">+</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">subitle =</span> <span class="st">"GBIF Records: 2024 - 2026"</span>) <span class="sc">+</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -531,9 +561,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a><span class="co"># 3.7.1 percent_of_all_protected_burned -- 4.67% of protected area was burned</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section>
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section"></h2>
 </section>
 <section id="adding-species-occurrence-points" class="level2">
 <h2 class="anchored" data-anchor-id="adding-species-occurrence-points">4. Adding species occurrence points</h2>
@@ -934,10 +961,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="limitations" class="level1">
 <h1>Limitations</h1>
-<p>Difference between resolution in burned area data set and ESAworldcover data set</p>
+<p>Results of this study can not serve as a direct representation of reality, in particular due to three major limitations:</p>
+<ol type="1">
+<li><p>The VIIRS/NPP Burned Area Monthly L4 Global dataset provides burned area data at a 500 meter resolution, while ESA WorldCover products are at a 10 meter resolution. Projecting the affects of burned area on finer resolution land cover products risks over generalizing effects of fire on the study area.</p></li>
+<li><p>The burned area data set does not provide burn intensity, as such, Intersect with burned area serves as only a surface level representation of potential overlap between macaque habitat and wildfire impacts</p></li>
+<li><p>Occurrence data was heavily skewed due to citizen science reporting. Macaque range has yet to be properly sampled in the study region, IUCN red list range polygons are built on an outdated understanding of the species.</p></li>
+</ol>
 </section>
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
+<p>Though it is difficult to assess with absolute certainty the exact scale of impact the 2026 wildfire season had on Barbary Macaque habitat in Northeast Algeria, the results obtained through this study reveal wildfire overlap with protected land, densely vegetated landscapes, and macaque range.</p>
+<p>For a species with a significantly small, and fragmented population, this amount of potential habitat disturbance should be of concern. Results in this study can serve as a baseline towards more in depth research, in particular towards prompting future re-assessments of Algerian macaque range, in order to better understand the magnitude of effects habitat disturbance have on the remaining populations.</p>
 <p><strong>Papers</strong></p>
 <p>Boumenir, M., Brotcorne, F., Hornick, J.-L., Iguer-Ouada, M., &amp; Moula, N. (2025). The conservation status of the Barbary macaque (<em>macaca sylvanus</em>) in Algeria: Population estimates and human impacts. Retrieved from https://pmc.ncbi.nlm.nih.gov/articles/PMC12248802/&nbsp;</p>
 <p>van Lavieren, E., &amp; Wich, S. A. (2009). Decline of the endangered Barbary Macaque&nbsp;<em>Macaca sylvanus</em>&nbsp;in the Cedar Forest of the Middle Atlas Mountains, Morocco.&nbsp;<em>Oryx</em>,&nbsp;<em>44</em>(1), 133–138. doi:10.1017/s0030605309990172&nbsp;</p>
