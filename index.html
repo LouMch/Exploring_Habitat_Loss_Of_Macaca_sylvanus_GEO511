@@ -239,7 +239,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>In the summer of 2026 <a href="https://reliefweb.int/report/algeria/dza-fire-07-2026-algeria-wildfires-july-2026-2026-07-22">nearly 160 wildfires broke out within a 24 hour period</a>, stretching along the coastline of Algeria. These fires were felt across the north-eastern, central, and western portions of the country, with the highest intensity occurring in the north-east. The rapid scale and severity of these fires within such a short time frame signifies an urgent need to asses their impact on vulnerable wildlife habitat.</p>
-<p>This study aims to map the spatial intersection of 2026 wildfire damage with known macaque habitat to estimate recent habitat loss. Wildfire damages intersect with protected areas will also be evaluated, to determine whether existing conservation frameworks are effectively safeguarding the Barbary Macaque.</p>
+<p>This study aims to map the spatial intersection of 2026 wildfire damage with known macaque habitat. Wildfire damages intersect with protected areas will also be evaluated, to determine whether existing conservation frameworks are effectively safeguarding the Barbary Macaque.</p>
 </section>
 <section id="methods" class="level1">
 <h1>Methods</h1>
@@ -293,7 +293,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>Show Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#2. Download species point data at desired extent </span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>bounding_box <span class="ot">&lt;-</span> <span class="fu">st_as_text</span>(boundbox_poly) <span class="co"># 2.1 translates polygon to text  </span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>occ_data <span class="ot">&lt;-</span> <span class="fu">occ_search</span>(<span class="at">scientificName =</span> <span class="st">"Macaca sylvanus"</span>, <span class="at">hasCoordinate =</span> <span class="cn">TRUE</span>, <span class="at">geometry =</span> bounding_box, <span class="at">year =</span> <span class="dv">2024</span>, <span class="dv">2026</span> ) <span class="co"># 2.2 pulls occurence data with coord info within bounding box and sets it to recent years. </span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>occ_data <span class="ot">&lt;-</span> <span class="fu">occ_search</span>(<span class="at">scientificName =</span> <span class="st">"Macaca sylvanus"</span>, <span class="at">hasCoordinate =</span> <span class="cn">TRUE</span>, <span class="at">geometry =</span> bounding_box, <span class="at">year =</span> <span class="st">"2024, 2026"</span> ) <span class="co"># 2.2 pulls occurence data with coord info within bounding box and sets it to recent years. </span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>occ_df <span class="ot">&lt;-</span> occ_data<span class="sc">$</span>data <span class="co"># 2.3 extract cleaned observation records </span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>occ_sf <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(occ_df, </span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                   <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"decimalLongitude"</span>, <span class="st">"decimalLatitude"</span>), </span>
@@ -497,10 +497,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2.2.1 - this can be checked by running plot(burned_hab)</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2.3 calculate total area burned </span></span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>burned_area <span class="ot">&lt;-</span> burned_hab <span class="sc">|&gt;</span> </span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span>  <span class="co"># 1.3.1 convert burned_hab back into an sf before passing to st_area </span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">burned_area =</span> <span class="fu">st_area</span>(x)) <span class="co"># 1.3.2 "x" notates the geometry column in burned_hab, st_area is used to calculate the total area of the intersection - this can then passed into the percent calculation - burned_area is approx. 40.5km2 </span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span>  <span class="co"># 2.3.1 convert burned_hab back into an sf before passing to st_area </span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">burned_area =</span> <span class="fu">st_area</span>(x)) <span class="co"># 2.4 "x" notates the geometry column in burned_hab, st_area is used to calculate the total area of the intersection - this can then passed into the percent calculation - burned_area is approx. 40.5km2 </span></span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 2.4 find percent habitat burned </span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 2.5 find percent habitat burned </span></span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>percent_burned <span class="ot">&lt;-</span> (<span class="fu">as.numeric</span>(burned_area<span class="sc">$</span>burned_area)<span class="sc">/</span><span class="fu">as.numeric</span>(hab_area))<span class="sc">*</span><span class="dv">100</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -508,7 +508,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="calculating-protected-areas-burned" class="level2">
 <h2 class="anchored" data-anchor-id="calculating-protected-areas-burned">3. Calculating protected areas burned</h2>
 <p>Protected habitats in natural environments serve as a primary safeguard against habitat loss and human disturbance, however reserve boundaries can not stop wildfires. To evaluate how well existing protected areas buffered against 2026 wildfire impact, protected area polygons were intersected with suitable habitat and burned zones.</p>
-<p>Three calculations were then conducted for burned protected area: Total burned protected area overall, percentage of protected macaque habitat burned , and percentage out of overall macaque habitat loss that occurred within reserves.</p>
+<p>Three calculations were then conducted for burned protected area: Total burned protected area overall, percentage of protected macaque habitat burned , and percentage out of overall burned area intersect with macaque habitat that occurred within reserves.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show Code</summary>
@@ -580,22 +580,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">inside =</span> <span class="sc">!</span><span class="fu">is.na</span>(cover) )  </span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">#3. Calculate the omission rate: occurance points outside of suitable habitat/total occurance points </span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>total_points <span class="ot">&lt;-</span> <span class="fu">nrow</span>(occ_project) <span class="co">#Find total_points - there are 132 occurence points total </span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>inside_points <span class="ot">&lt;-</span> <span class="fu">sum</span>(points_within<span class="sc">$</span>inside)<span class="co"># Find total points within habitat --&gt; 32 points fall inside suitable habitat </span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="co">#with point counts this small, it is easy to do the math by hand, though R can also do it for us: </span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>inside_points_per <span class="ot">&lt;-</span> (inside_points<span class="sc">/</span>total_points)<span class="sc">*</span><span class="dv">100</span> <span class="co">#24.24% </span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>outside_points <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="co">#132(total) - 30(inside)</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>omission_rate <span class="ot">&lt;-</span> (outside_points<span class="sc">/</span>total_points)<span class="sc">*</span><span class="dv">100</span> <span class="co">#75.75% </span></span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="co">#About 24% of points fall within the studies defined macaque habitat </span></span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="co">#4.Test exposure to burned areas directly on known occurence points </span></span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="co">#percentage intersected with burned area: Total </span></span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>occ_burned <span class="ot">&lt;-</span> <span class="fu">st_intersects</span>(occ_project, burned_hab_union)</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>burned_point_count <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">lengths</span>(occ_burned) <span class="sc">&gt;</span> <span class="dv">0</span> )</span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>burned_points_per <span class="ot">&lt;-</span> (burned_point_count <span class="sc">/</span> <span class="fu">nrow</span>(occ_project)) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co">#burned_points_per -- The good news: only 3 occurence points intersected with burned polygons, this is about 2.27% of total burned points! The bad news is...well, see in discussion... </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>total_points <span class="ot">&lt;-</span> <span class="fu">nrow</span>(occ_project) <span class="co">#Find total_points - there are 317 occurence points total </span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>inside_points <span class="ot">&lt;-</span> <span class="fu">sum</span>(points_within<span class="sc">$</span>inside)<span class="co"># Find total points within habitat --&gt; 87 points fall inside suitable habitat </span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co">#with point counts this small, it is easy to do the math by hand, though R can also do it for us: </span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>inside_points_per <span class="ot">&lt;-</span> (inside_points<span class="sc">/</span>total_points)<span class="sc">*</span><span class="dv">100</span> <span class="co">#27.44% </span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>outside_points <span class="ot">&lt;-</span> total_points <span class="sc">-</span> inside_points  <span class="co">#230 outside points </span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>omission_rate <span class="ot">&lt;-</span> (outside_points<span class="sc">/</span>total_points)<span class="sc">*</span><span class="dv">100</span> <span class="co">#72.55% </span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="co">#About 24% of points fall within the studies defined macaque habitat </span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="co">#4.Test exposure to burned areas directly on known occurence points </span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="co">#percentage intersected with burned area: Total </span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>occ_burned <span class="ot">&lt;-</span> <span class="fu">st_intersects</span>(occ_project, burned_hab_union)</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>burned_point_count <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">lengths</span>(occ_burned) <span class="sc">&gt;</span> <span class="dv">0</span> )</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>burned_points_per <span class="ot">&lt;-</span> (burned_point_count <span class="sc">/</span> <span class="fu">nrow</span>(occ_project)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="co">#burned_points_per -- The good news: only 8 occurence points intersected with burned polygons, this is about 2.52% of total burned points! The bad news is...well, see in discussion... </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -643,7 +644,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>          <span class="fu">aes</span>(<span class="at">fill =</span> <span class="st">"Occurrence Points"</span>),</span>
 <span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>          <span class="at">shape =</span> <span class="dv">21</span>,</span>
 <span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>          <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>          <span class="at">size =</span> <span class="fl">0.5</span>,</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>          <span class="at">size =</span> <span class="fl">0.3</span>,</span>
 <span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>          <span class="at">stroke =</span> <span class="fl">0.3</span>,</span>
 <span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>          <span class="at">alpha =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
 <span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a><span class="fu">scale_fill_manual</span>(<span class="at">name =</span> <span class="st">"Legend"</span>, </span>
@@ -916,28 +917,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Total Occurence Points</td>
-<td style="text-align: right;">132</td>
+<td style="text-align: right;">317</td>
 <td style="text-align: right;">100.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Within Suitable Habitat</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">24.24</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">27.44</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Outside Suitable Habitat</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">75.76</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">72.56</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Burned Occurrence Points</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">2.27</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2.52</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Unburned Occurences</td>
-<td style="text-align: right;">129</td>
-<td style="text-align: right;">97.73</td>
+<td style="text-align: right;">309</td>
+<td style="text-align: right;">97.48</td>
 </tr>
 </tbody>
 </table>
@@ -953,8 +954,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
 <p>Evaluating 2026 wildfire impact on the basis of spatial habitat area provides the most dramatic picture of potential impacts. Across the study area, 40.48 km2 (6.24% of total) of total suitable habitat intersected with burned areas. Additionally, 11.07% of the intersect of habitat and burned areas occurred within protected areas, compared to 3.49% outside of protected boundaries. This suggests that a meaningful portion of protected forest cover habitat experienced fire exposure in the 2026 fire season.</p>
-<p>In contrast, occurrence points showed a far smaller intersect, with only 3 occurrence points falling within burned areas- about 2.27% of total occurrence points collected. However it is important to note that occurrence points in this scenario face key limitations when used to validate this study, namely the realatively small sample size (132 total points) unevenly distributed across a large, fragmented landscape. In this case the low point count can potentially create a misleading impression that macaques were largely unaffected by wildfires.</p>
-<p>Additionally, occurrence data collection is highly influenced by observer and macaque behavioral bias. Barbary Macaques are frequently drawn to populated areas and roadsides, where they have learned to seek food from tourists.</p>
+<p>In contrast, occurrence points showed a far smaller intersect, with only 8 occurrence points falling within burned areas- about 2.52% of total occurrence points collected. However it is important to note that occurrence points in this scenario face key limitations when used to validate this study, namely that points were heavily clustered, minimizing effective sample size across the larger landscape. Heavily skewed point count can potentially create a misleading impression that macaques were largely unaffected by wildfires.</p>
+<p>Occurrence data collection is highly influenced by observer and macaque behavioral bias. Barbary Macaques are frequently drawn to populated areas and roadsides, where they have learned to seek food from tourists.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -966,7 +967,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Surveying local knowledge of macaque behavior further reinforces the disconnect between observed occurrences and defined range; In times of extreme heat, macaques are known to retreat higher up into the mountains, taking refuge beneath denser forest cover at higher elevations where they are far more elusive and difficult to detect.</p>
-<p>Observation counts are likely disproportionately skewed towards where human and macaque interactions occur, which may explain why occurrence points were so disproportionately distributed largely outside of the defined range (100 out of 132, roughly 75.6% of points outside of range).</p>
+<p>Observation counts are likely disproportionately skewed towards where human and macaque interactions occur, which may explain why occurrence points were so disproportionately distributed largely outside of the defined range (roughly 72.56% of points outside of range).</p>
 </section>
 <section id="limitations" class="level1">
 <h1>Limitations</h1>
