@@ -48,7 +48,7 @@ knitr::include_graphics("data/fire_image.jpeg")
 
 In the summer of 2026 [nearly 160 wildfires broke out within a 24 hour period](https://reliefweb.int/report/algeria/dza-fire-07-2026-algeria-wildfires-july-2026-2026-07-22), stretching along the coastline of Algeria. These fires were felt across the north-eastern, central, and western portions of the country, with the highest intensity occurring in the north-east. The rapid scale and severity of these fires within such a short time frame signifies an urgent need to asses their impact on vulnerable wildlife habitat.
 
-This study aims to map the spatial intersection of 2026 wildfire damage with known macaque habitat to estimate recent habitat loss. Wildfire damages intersect with protected areas will also be evaluated, to determine whether existing conservation frameworks are effectively safeguarding the Barbary Macaque.
+This study aims to map the spatial intersection of 2026 wildfire damage with known macaque habitat. Wildfire damages intersect with protected areas will also be evaluated, to determine whether existing conservation frameworks are effectively safeguarding the Barbary Macaque.
 
 # Methods
 
@@ -157,7 +157,7 @@ Occurence records for *M.sylvanus* were collected from the [Global Biodiversity 
 #| results: false
 #2. Download species point data at desired extent 
 bounding_box <- st_as_text(boundbox_poly) # 2.1 translates polygon to text  
-occ_data <- occ_search(scientificName = "Macaca sylvanus", hasCoordinate = TRUE, geometry = bounding_box, year = 2024, 2026 ) # 2.2 pulls occurence data with coord info within bounding box and sets it to recent years. 
+occ_data <- occ_search(scientificName = "Macaca sylvanus", hasCoordinate = TRUE, geometry = bounding_box, year = "2024, 2026" ) # 2.2 pulls occurence data with coord info within bounding box and sets it to recent years. 
 occ_df <- occ_data$data # 2.3 extract cleaned observation records 
 occ_sf <- st_as_sf(occ_df, 
                    coords = c("decimalLongitude", "decimalLatitude"), 
@@ -339,10 +339,10 @@ burned_hab <- st_intersection(burned_hab_union, habitat_sf)
 # 2.2.1 - this can be checked by running plot(burned_hab)
 # 2.3 calculate total area burned 
 burned_area <- burned_hab |> 
-  st_as_sf() |>  # 1.3.1 convert burned_hab back into an sf before passing to st_area 
-  mutate(burned_area = st_area(x)) # 1.3.2 "x" notates the geometry column in burned_hab, st_area is used to calculate the total area of the intersection - this can then passed into the percent calculation - burned_area is approx. 40.5km2 
+  st_as_sf() |>  # 2.3.1 convert burned_hab back into an sf before passing to st_area 
+  mutate(burned_area = st_area(x)) # 2.4 "x" notates the geometry column in burned_hab, st_area is used to calculate the total area of the intersection - this can then passed into the percent calculation - burned_area is approx. 40.5km2 
 
-# 2.4 find percent habitat burned 
+# 2.5 find percent habitat burned 
 percent_burned <- (as.numeric(burned_area$burned_area)/as.numeric(hab_area))*100 
 
 ```
@@ -351,7 +351,7 @@ percent_burned <- (as.numeric(burned_area$burned_area)/as.numeric(hab_area))*100
 
 Protected habitats in natural environments serve as a primary safeguard against habitat loss and human disturbance, however reserve boundaries can not stop wildfires. To evaluate how well existing protected areas buffered against 2026 wildfire impact, protected area polygons were intersected with suitable habitat and burned zones.
 
-Three calculations were then conducted for burned protected area: Total burned protected area overall, percentage of protected macaque habitat burned , and percentage out of overall macaque habitat loss that occurred within reserves.
+Three calculations were then conducted for burned protected area: Total burned protected area overall, percentage of protected macaque habitat burned , and percentage out of overall burned area intersect with macaque habitat that occurred within reserves.
 
 ```{r}
 #| warning: false
@@ -428,13 +428,14 @@ points_within <- st_join(occ_project, habitat_sf, join = st_within) |>
   mutate(inside = !is.na(cover) )  
 
 #3. Calculate the omission rate: occurance points outside of suitable habitat/total occurance points 
-total_points <- nrow(occ_project) #Find total_points - there are 132 occurence points total 
-inside_points <- sum(points_within$inside)# Find total points within habitat --> 32 points fall inside suitable habitat 
+total_points <- nrow(occ_project) #Find total_points - there are 317 occurence points total 
+
+inside_points <- sum(points_within$inside)# Find total points within habitat --> 87 points fall inside suitable habitat 
 
 #with point counts this small, it is easy to do the math by hand, though R can also do it for us: 
-inside_points_per <- (inside_points/total_points)*100 #24.24% 
-outside_points <- 100 #132(total) - 30(inside)
-omission_rate <- (outside_points/total_points)*100 #75.75% 
+inside_points_per <- (inside_points/total_points)*100 #27.44% 
+outside_points <- total_points - inside_points  #230 outside points 
+omission_rate <- (outside_points/total_points)*100 #72.55% 
 
 #About 24% of points fall within the studies defined macaque habitat 
 
@@ -443,7 +444,7 @@ omission_rate <- (outside_points/total_points)*100 #75.75%
 occ_burned <- st_intersects(occ_project, burned_hab_union)
 burned_point_count <- sum(lengths(occ_burned) > 0 )
 burned_points_per <- (burned_point_count / nrow(occ_project)) * 100
-#burned_points_per -- The good news: only 3 occurence points intersected with burned polygons, this is about 2.27% of total burned points! The bad news is...well, see in discussion... 
+#burned_points_per -- The good news: only 8 occurence points intersected with burned polygons, this is about 2.52% of total burned points! The bad news is...well, see in discussion... 
 ```
 
 # Results
@@ -456,6 +457,8 @@ burned_points_per <- (burned_point_count / nrow(occ_project)) * 100
 #| message: false
 #| results: false 
 #| fig.align: center 
+
+
 #1.final map with each layer
 tree_cover_sf <- tree_cover |>  
   as.polygons() |>  
@@ -487,18 +490,27 @@ map_map <- ggplot() +
                   pattern_spacing = 0.02, 
                   pattern_size = .05
                   )+ #4th layer: burned areas, using geompattern to plot this layer as red "stripes"
+  geom_sf(data = occ_sf,
+          aes(fill = "Occurrence Points"),
+          shape = 21,
+          color = "black",
+          size = 0.3,
+          stroke = 0.3,
+          alpha = 0.9) +
 scale_fill_manual(name = "Legend", 
                   breaks = c(
                     "Tree Cover", 
                     "Suitable Macaque Habitat", 
                     "Protected Areas",
-                    "Burned Areas"), #Define what four layers are being plotted for legend 
+                    "Burned Areas", 
+                    "Occurence Points"), #Define what four layers are being plotted for legend 
   
   values = c(
     "Tree Cover" = "forestgreen", 
     "Suitable Macaque Habitat" = "darkgreen", 
     "Protected Areas" = "gold", 
-    "Burned Areas" = "transparent"
+    "Burned Areas" = "transparent", 
+    "Occurence Points" = "darkorange"
   ))+  #set fill colors for each layer 
   
   labs( title = "Summer 2026 Fire Impact On Barbary Macaque Habitat", 
@@ -691,9 +703,9 @@ occ_summary |>
 
 Evaluating 2026 wildfire impact on the basis of spatial habitat area provides the most dramatic picture of potential impacts. Across the study area, 40.48 km2 (6.24% of total) of total suitable habitat intersected with burned areas. Additionally, 11.07% of the intersect of habitat and burned areas occurred within protected areas, compared to 3.49% outside of protected boundaries. This suggests that a meaningful portion of protected forest cover habitat experienced fire exposure in the 2026 fire season.
 
-In contrast, occurrence points showed a far smaller intersect, with only 3 occurrence points falling within burned areas- about 2.27% of total occurrence points collected. However it is important to note that occurrence points in this scenario face key limitations when used to validate this study, namely the realatively small sample size (132 total points) unevenly distributed across a large, fragmented landscape. In this case the low point count can potentially create a misleading impression that macaques were largely unaffected by wildfires.
+In contrast, occurrence points showed a far smaller intersect, with only 8 occurrence points falling within burned areas- about 2.52% of total occurrence points collected. However it is important to note that occurrence points in this scenario face key limitations when used to validate this study, namely that points were heavily clustered, minimizing effective sample size across the larger landscape. Heavily skewed point count can potentially create a misleading impression that macaques were largely unaffected by wildfires.
 
-Additionally, occurrence data collection is highly influenced by observer and macaque behavioral bias. Barbary Macaques are frequently drawn to populated areas and roadsides, where they have learned to seek food from tourists.
+Occurrence data collection is highly influenced by observer and macaque behavioral bias. Barbary Macaques are frequently drawn to populated areas and roadsides, where they have learned to seek food from tourists.
 
 ```{r}
 #| echo: false
@@ -707,7 +719,7 @@ knitr::include_graphics("images/iMonkey2.png.webp")
 
 Surveying local knowledge of macaque behavior further reinforces the disconnect between observed occurrences and defined range; In times of extreme heat, macaques are known to retreat higher up into the mountains, taking refuge beneath denser forest cover at higher elevations where they are far more elusive and difficult to detect.
 
-Observation counts are likely disproportionately skewed towards where human and macaque interactions occur, which may explain why occurrence points were so disproportionately distributed largely outside of the defined range (100 out of 132, roughly 75.6% of points outside of range).
+Observation counts are likely disproportionately skewed towards where human and macaque interactions occur, which may explain why occurrence points were so disproportionately distributed largely outside of the defined range (roughly 72.56% of points outside of range).
 
 # Limitations
 
