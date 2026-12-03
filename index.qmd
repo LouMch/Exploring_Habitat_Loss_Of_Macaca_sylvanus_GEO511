@@ -456,7 +456,7 @@ burned_points_per <- (burned_point_count / nrow(occ_project)) * 100
 #| warning: false
 #| message: false
 #| results: false 
-#| fig.align: center 
+#| fig.align: center
 
 
 #1.final map with each layer
@@ -530,9 +530,10 @@ map_map
 ```
 :::
 
-::: {layout = "\[50,50\]"}
+:::{layout = "\[42,42\]"}
 
-::: panel-tabset
+<div>
+
 ### 2. Burned Habitat
 
 ```{r}
@@ -633,9 +634,11 @@ result_summary2 |> knitr::kable(
     "Burned Area Percent"))
 
 ```
-:::
 
-::: panel-tabset
+</div>
+
+<div>
+
 ### 3. Occurrence Points
 
 ```{r}
@@ -687,6 +690,7 @@ ggplot(occ_plot_df, aes(x = Category, y = Points)) +
 ```{r}
 #| warning: false
 #| message: false
+#| tbl-cap: "Summer 2026 Fire Overlap With Barbary Macaque (Macaca sylvanus) Occurence Points in Northeast Algeria"
 library(tidyverse)
 #create summary table 
 occ_summary |>
@@ -695,7 +699,8 @@ occ_summary |>
     col.names = c("Category", "Points", "Percent (%)")
   )
 ```
-:::
+
+</div>
 
 :::
 
