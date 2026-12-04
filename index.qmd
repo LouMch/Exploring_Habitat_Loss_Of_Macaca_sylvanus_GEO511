@@ -706,7 +706,7 @@ occ_summary |>
 
 # Discussion
 
-Evaluating 2026 wildfire impact on the basis of spatial habitat area provides the most dramatic picture of potential impacts. Across the study area, 40.48 km2 (6.24% of total) of total suitable habitat intersected with burned areas. Additionally, protected areas saw 11.07% of land intersected with burned areas, which is an intersection of roughly 64.33% of total suitable habitat. This suggests that a meaningful portion of protected forest cover habitat experienced fire exposure in the 2026 fire season.
+Evaluating 2026 wildfire impact on the basis of spatial habitat area provides the most dramatic picture of potential impacts. Across the study area, 40.48 km2 (6.24% of total) of total suitable habitat intersected with burned areas. Additionally, protected areas saw 11.07% of land intersected with burned areas, making up roughly 64.33% of total suitable habitat overlap with burns. This suggests that a meaningful portion of protected forest cover habitat experienced fire exposure in the 2026 fire season.
 
 In contrast, occurrence points showed a far smaller intersect, with only 8 occurrence points falling within burned areas- about 2.52% of total occurrence points collected. However it is important to note that occurrence points in this scenario face key limitations when used to validate this study, namely that points were heavily clustered, minimizing effective sample size across the larger landscape. Heavily skewed point count can potentially create a misleading impression that macaques were largely unaffected by wildfires.
 
