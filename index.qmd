@@ -403,14 +403,14 @@ protected_areas_all <- protected_union |>
 percent_of_all_protected_burned <- (as.numeric(burned_protected_area_all$burned_protected_area_all) / as.numeric(protected_areas_all$protected_areas_all)) * 100
 
 
-# 3.7.1 percent_of_all_protected_burned -- 4.67% of protected area was burned
+
 
 
 ```
 
 ## 4. Adding species occurrence points
 
-Range maps and land cover data can only serve as proxies for species occurrence, while empirical ground truth records can be used to validate habitat polygon selection, and to further assess potential exposure to disturbance. For this purpose, 132 known Barbary Macaque records from GBIF were intersected with both suitable habitat polygons and burned area polygons. Occurrence records were evaluated for how many fell within previously defined suitable habitat polygons, and their intersect with burned area.
+Range maps and land cover data can only serve as proxies for species occurrence, while empirical ground truth records can be used to validate habitat polygon selection, and to further assess potential exposure to disturbance. For this purpose, 317 known Barbary Macaque records from GBIF were intersected with both suitable habitat polygons and burned area polygons. Occurrence records were evaluated for how many fell within previously defined suitable habitat polygons, and their intersect with burned area.
 
 ```{r}
 #| warning: false
@@ -706,7 +706,7 @@ occ_summary |>
 
 # Discussion
 
-Evaluating 2026 wildfire impact on the basis of spatial habitat area provides the most dramatic picture of potential impacts. Across the study area, 40.48 km2 (6.24% of total) of total suitable habitat intersected with burned areas. Additionally, 11.07% of the intersect of habitat and burned areas occurred within protected areas, compared to 3.49% outside of protected boundaries. This suggests that a meaningful portion of protected forest cover habitat experienced fire exposure in the 2026 fire season.
+Evaluating 2026 wildfire impact on the basis of spatial habitat area provides the most dramatic picture of potential impacts. Across the study area, 40.48 km2 (6.24% of total) of total suitable habitat intersected with burned areas. Additionally, protected areas saw 11.07% of land intersected with burned areas, which is an intersection of roughly 64.33% of total suitable habitat. This suggests that a meaningful portion of protected forest cover habitat experienced fire exposure in the 2026 fire season.
 
 In contrast, occurrence points showed a far smaller intersect, with only 8 occurrence points falling within burned areas- about 2.52% of total occurrence points collected. However it is important to note that occurrence points in this scenario face key limitations when used to validate this study, namely that points were heavily clustered, minimizing effective sample size across the larger landscape. Heavily skewed point count can potentially create a misleading impression that macaques were largely unaffected by wildfires.
 
@@ -724,7 +724,7 @@ knitr::include_graphics("images/iMonkey2.png.webp")
 
 Surveying local knowledge of macaque behavior further reinforces the disconnect between observed occurrences and defined range; In times of extreme heat, macaques are known to retreat higher up into the mountains, taking refuge beneath denser forest cover at higher elevations where they are far more elusive and difficult to detect.
 
-Observation counts are likely disproportionately skewed towards where human and macaque interactions occur, which may explain why occurrence points were so disproportionately distributed largely outside of the defined range (roughly 72.56% of points outside of range).
+Observation counts are likely disproportionately skewed towards where human and macaque interactions occur, which may explain why occurrence points were distributed largely outside of the IUCN defined range (roughly 72.56% of points outside of range).
 
 # Limitations
 
