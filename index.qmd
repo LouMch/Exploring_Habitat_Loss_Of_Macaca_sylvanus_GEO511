@@ -178,7 +178,7 @@ ggplot() + geom_spatraster(data = tree_cover) +
   scale_color_manual( name = "Occurrence Points ", 
                       values = c("Macaca sylvanus" = "orange"))+ 
  labs( title = "M.Sylvanus Ocurrences in Northeast Algeria ", 
-       subitle = "GBIF Records: 2024 - 2026") +
+       subtitle = "GBIF Records: 2024 - 2026") +
   theme_minimal()
 ```
 
