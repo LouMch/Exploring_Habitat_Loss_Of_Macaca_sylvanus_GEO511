@@ -314,7 +314,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>( <span class="at">name =</span> <span class="st">"Occurrence Points "</span>, </span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>                      <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Macaca sylvanus"</span> <span class="ot">=</span> <span class="st">"orange"</span>))<span class="sc">+</span> </span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a> <span class="fu">labs</span>( <span class="at">title =</span> <span class="st">"M.Sylvanus Ocurrences in Northeast Algeria "</span>, </span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">subitle =</span> <span class="st">"GBIF Records: 2024 - 2026"</span>) <span class="sc">+</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"GBIF Records: 2024 - 2026"</span>) <span class="sc">+</span></span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
@@ -555,16 +555,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">protected_areas_all =</span> <span class="fu">st_area</span>(x)) </span>
 <span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>percent_of_all_protected_burned <span class="ot">&lt;-</span> (<span class="fu">as.numeric</span>(burned_protected_area_all<span class="sc">$</span>burned_protected_area_all) <span class="sc">/</span> <span class="fu">as.numeric</span>(protected_areas_all<span class="sc">$</span>protected_areas_all)) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a><span class="co"># 3.7.1 percent_of_all_protected_burned -- 4.67% of protected area was burned</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>percent_of_all_protected_burned <span class="ot">&lt;-</span> (<span class="fu">as.numeric</span>(burned_protected_area_all<span class="sc">$</span>burned_protected_area_all) <span class="sc">/</span> <span class="fu">as.numeric</span>(protected_areas_all<span class="sc">$</span>protected_areas_all)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="adding-species-occurrence-points" class="level2">
 <h2 class="anchored" data-anchor-id="adding-species-occurrence-points">4. Adding species occurrence points</h2>
-<p>Range maps and land cover data can only serve as proxies for species occurrence, while empirical ground truth records can be used to validate habitat polygon selection, and to further assess potential exposure to disturbance. For this purpose, 132 known Barbary Macaque records from GBIF were intersected with both suitable habitat polygons and burned area polygons. Occurrence records were evaluated for how many fell within previously defined suitable habitat polygons, and their intersect with burned area.</p>
+<p>Range maps and land cover data can only serve as proxies for species occurrence, while empirical ground truth records can be used to validate habitat polygon selection, and to further assess potential exposure to disturbance. For this purpose, 317 known Barbary Macaque records from GBIF were intersected with both suitable habitat polygons and burned area polygons. Occurrence records were evaluated for how many fell within previously defined suitable habitat polygons, and their intersect with burned area.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show Code</summary>
@@ -939,7 +936,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
-<p>Evaluating 2026 wildfire impact on the basis of spatial habitat area provides the most dramatic picture of potential impacts. Across the study area, 40.48 km2 (6.24% of total) of total suitable habitat intersected with burned areas. Additionally, 11.07% of the intersect of habitat and burned areas occurred within protected areas, compared to 3.49% outside of protected boundaries. This suggests that a meaningful portion of protected forest cover habitat experienced fire exposure in the 2026 fire season.</p>
+<p>Evaluating 2026 wildfire impact on the basis of spatial habitat area provides the most dramatic picture of potential impacts. Across the study area, 40.48 km2 (6.24% of total) of total suitable habitat intersected with burned areas. Additionally, protected areas saw 11.07% of land intersected with burned areas, making up roughly 64.33% of total suitable habitat overlap with burns. This suggests that a meaningful portion of protected forest cover habitat experienced fire exposure in the 2026 fire season.</p>
 <p>In contrast, occurrence points showed a far smaller intersect, with only 8 occurrence points falling within burned areas- about 2.52% of total occurrence points collected. However it is important to note that occurrence points in this scenario face key limitations when used to validate this study, namely that points were heavily clustered, minimizing effective sample size across the larger landscape. Heavily skewed point count can potentially create a misleading impression that macaques were largely unaffected by wildfires.</p>
 <p>Occurrence data collection is highly influenced by observer and macaque behavioral bias. Barbary Macaques are frequently drawn to populated areas and roadsides, where they have learned to seek food from tourists.</p>
 <div class="cell" data-layout-align="center">
@@ -953,7 +950,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Surveying local knowledge of macaque behavior further reinforces the disconnect between observed occurrences and defined range; In times of extreme heat, macaques are known to retreat higher up into the mountains, taking refuge beneath denser forest cover at higher elevations where they are far more elusive and difficult to detect.</p>
-<p>Observation counts are likely disproportionately skewed towards where human and macaque interactions occur, which may explain why occurrence points were so disproportionately distributed largely outside of the defined range (roughly 72.56% of points outside of range).</p>
+<p>Observation counts are likely disproportionately skewed towards where human and macaque interactions occur, which may explain why occurrence points were distributed largely outside of the IUCN defined range (roughly 72.56% of points outside of range).</p>
 </section>
 <section id="limitations" class="level1">
 <h1>Limitations</h1>
