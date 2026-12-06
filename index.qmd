@@ -609,7 +609,7 @@ plot_totals + plot_percents + plot_layout(widths = c(1.15, 1))
 #| tbl-cap: "Summer 2026 Fire Impact On Barbary Macaque (Macaca sylvanus) Habitat In Northeast Algeria" 
 #| tbl-align: center
 
-
+##Making burned habitat table 
 #1 Adjust names in previous data frame for table 
 result_summary2 <- data.frame( Category = c(
     "Total Suitable Macaque Habitat",
@@ -645,6 +645,7 @@ result_summary2 |> knitr::kable(
 ```{r}
 #| warning: false
 #| message: false
+## Making occurence points bar plot 
 # 1. Some additional calculations need to be made into objects: 
 unburned_point_count <- total_points - burned_point_count
 unburned_points_per <- 100 - burned_points_per
