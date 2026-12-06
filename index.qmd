@@ -391,6 +391,7 @@ percent_burned_protected <- as.numeric(burned_protected_area$burned_protected_ar
 
 # 3.7 11.06% is pretty bad,  Lets find out the percent of protected areas in total that intersect burned area: 
 burned_protected_all <- st_intersection(protected_union, burned_hab_union)
+
 burned_protected_area_all <- burned_protected_all |> 
   st_as_sf() |>
   mutate(burned_protected_area_all = st_area(x))
