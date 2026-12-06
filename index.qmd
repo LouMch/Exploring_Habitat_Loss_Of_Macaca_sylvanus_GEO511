@@ -546,12 +546,12 @@ burned_hab_km <- sum(as.numeric(burned_area$burned_area)) / 1e6
 protected_hab_km2 <- sum(as.numeric(protected_hab_area$protected_hab_area)) / 1e6
 burned_protected_area_km2 <- sum(as.numeric(burned_protected_area$burned_protected_area)) / 1e6
 
-# 1.1 find total unprotected habitat by subtracting protected from total 
+# 2. find total unprotected habitat by subtracting protected from total 
 unprotected_hab_km2 <- total_hab_km - protected_hab_km2
 burned_unprotected_km2 <- burned_hab_km - burned_protected_area_km2 # 1.1.2 find burned unprotected 
 percent_burned_unprotected <- (burned_unprotected_km2 / unprotected_hab_km2) * 100 # 1.1.3 percent unprotected habitat burned 
 
-#2. Create a data.frame to store calculations for the final table
+#3. Create a data.frame to store calculations for the final table and graphs
 result_summary <- data.frame( Category = c(
     "Total Habitat",
     "Habitat within Protected Areas",
@@ -567,15 +567,15 @@ result_summary <- data.frame( Category = c(
                             percent_burned_protected, 
                             percent_burned_unprotected)) #here they are listed in order of desired appearnce- this is more important for structering the table later on 
 
-#2. 
-# 1. Reshape area columns to plot both graphs 
+ 
+# 4. Reshape area columns to plot both graphs 
 area_long <- result_summary |>
   pivot_longer(
     cols = c(Total_Area_km2, Burned_Area_Km2),
     names_to = "type",
     values_to = "area_km2")
 
-# 2. Bar plot of total vs. burned area
+# 5. Bar plot of total vs. burned area
 plot_totals <- ggplot(area_long, aes(x = Category, y = area_km2, fill = type)) +
   geom_col(position = "dodge") + theme_minimal() + 
   labs( title = "Habitat Totals vs. Burned Area",
@@ -583,7 +583,7 @@ plot_totals <- ggplot(area_long, aes(x = Category, y = area_km2, fill = type)) +
     y = "Area (km2)") + 
    theme(axis.text.x = element_text(angle = 25, hjust = 1))
 
-# 3. Bar plot of percent burned
+# 6. Bar plot of percent burned
 plot_percents <- ggplot(result_summary, aes(x = Category, y = Percent_Burned_land)) +
   geom_col(fill = "darkred") +
   geom_text(aes(label = paste0(round(Percent_Burned_land,1),"%")), 
@@ -609,7 +609,7 @@ plot_totals + plot_percents + plot_layout(widths = c(1.15, 1))
 #| tbl-align: center
 
 
-# 1.2 Adjust names in previous data frame for table 
+#1 Adjust names in previous data frame for table 
 result_summary2 <- data.frame( Category = c(
     "Total Suitable Macaque Habitat",
     "Macaque Habitat Within Protected Areas",
@@ -625,7 +625,7 @@ result_summary2 <- data.frame( Category = c(
                             percent_burned_protected, 
                             percent_burned_unprotected)) 
 
-# 1.3 render table 
+#2. render table 
 result_summary2 |> knitr::kable(
   digits = 2,
   col.names = c("Habitat Type",
@@ -649,7 +649,7 @@ unburned_point_count <- total_points - burned_point_count
 unburned_points_per <- 100 - burned_points_per
 inside_points_per <- (inside_points / total_points) * 100
 
-#2. Create data frame- same convention as previous table
+#2. Create data frame- using the same convention as previous table
 occ_summary <- data.frame( Category = c(
   "Total Occurence Points", 
   "Within Suitable Habitat", 
@@ -667,11 +667,11 @@ occ_summary <- data.frame( Category = c(
     burned_points_per,
     unburned_points_per))
 
-#2. Bar plot for occurrence counts (excluding row of totals)
+#3. Bar plot for occurrence counts (excluding row of totals)
 occ_plot_df <- subset(occ_summary, Category != "Total Occurrence Points")
-# 1.1 adjust occ_plot_df so graph plots in same order as table 
+#4 by defult the graph plots in alphabetical order - here I adjust occ_plot_df so the plot is in the same order as the table 
 occ_plot_df$Category <- factor(occ_plot_df$Category, levels = occ_plot_df$Category)
-
+#5 plot occurance point bar plot 
 ggplot(occ_plot_df, aes(x = Category, y = Points)) +
   geom_col(fill = "gold", width = 0.45) +
   geom_text(aes(label = paste0(Points, " (", round(Percent, 1), "%)")),
@@ -692,7 +692,7 @@ ggplot(occ_plot_df, aes(x = Category, y = Points)) +
 #| message: false
 #| tbl-cap: "Summer 2026 Fire Overlap With Barbary Macaque (Macaca sylvanus) Occurence Points in Northeast Algeria"
 library(tidyverse)
-#create summary table 
+#1.create summary table for occurance points  
 occ_summary |>
   knitr::kable(
     digits = 2,
